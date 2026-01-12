@@ -4,7 +4,16 @@
 	{
 		public static int MaxScoreWithOneReset(int[] input)
 		{
-			return input.Length;
+			int total = 0, lowestScore = 0;
+			for(int i = 0; i < input.Length; ++i)
+			{
+				total += input[i];
+				if (total < lowestScore)
+				{
+					lowestScore = total;
+				}
+			}
+			return total - lowestScore;
 		}
 	}
 }
